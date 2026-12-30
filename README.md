@@ -7,6 +7,22 @@ the original decoding schedule.
 
 Supported models: Basil 1B, LDLM 1.3B, ALoDLM 1.7B and 8B.
 
+![Overview of COAL](assets/teaser.png)
+
+**Figure 1.** (A) The default decoder restarts every denoising step from noise and runs all loops; reading the deepest
+KV cache with a single cold loop, the remedy used by autoregressive looped models, loses accuracy on Basil and nearly
+triples the loss on LDLM. (B) COAL probes a model once to choose its setting, then carries loop states, keeps one KV copy
+per layer and adds loops only when a step is unsettled. Bottom: accuracy against layers per token on Basil, layers and
+KV copies per token relative to the default decoder, and accuracy change with 95% confidence intervals.
+
+![Mechanism of COAL](assets/pipeline.png)
+
+**Figure 2.** (a) One block decoded step by step under the surprisal rule: the first step runs four loops from noise,
+later steps carry the states and run one loop, except after a surprising commitment. (b) Within a step, the shared block
+reads and overwrites one KV copy per layer. (c) The surprisal of the previous commitments bounds how far the predictions
+at open positions can move. (d) A finished block is recomputed inside the next block's first step and then frozen.
+(e) ALoDLM keeps its loop-1 and loop-2 copies, because deeper copies make the token being written skip its successor.
+
 ## Setup
 
 ```bash
@@ -98,3 +114,7 @@ python -m pytest -q tests
 
 The engine tests run on CPU. The task tests are skipped until the data is downloaded. Code answers are
 executed with `resource` limits, which require Linux.
+
+## License
+
+The code is released under the MIT License. Model weights and datasets keep their own licenses; ALoDLM is CC BY-NC 4.0.
