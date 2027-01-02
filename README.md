@@ -118,3 +118,18 @@ executed with `resource` limits, which require Linux.
 ## License
 
 The code is released under the MIT License. Model weights and datasets keep their own licenses; ALoDLM is CC BY-NC 4.0.
+
+## Citation
+
+If you find COAL useful in your research, please consider citing:
+
+```bibtex
+@article{lu2026cache,
+  title   = {Cache Once, Adapt Loops in Looped Diffusion Language Models},
+  author  = {Lu, Qi and Zhu, Wenrui and Zhu, Yiran and Li, Zilin and Wang, Xuran and
+             Song, Chuhan and Zhao, Yucheng and Yang, Wei and Ye, Wencheng and
+             Lu, Yinqiao and others},
+  journal = {arXiv preprint arXiv:2612.48709},
+  year    = {2026}
+}
+```
